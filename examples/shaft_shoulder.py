@@ -7,7 +7,12 @@ and notch sensitivity both depend on the diameter, so we iterate.
 Run:  python examples/shaft_shoulder.py
 """
 
-import fatigue_life as fl
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # run from a fresh clone
+
+import fatigue_life as fl  # noqa: E402
 
 # Material: medium-carbon cold-drawn steel
 Sut, Sy = 690.0, 580.0           # MPa
