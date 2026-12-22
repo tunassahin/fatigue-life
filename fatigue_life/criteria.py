@@ -16,35 +16,42 @@ def _check(sa: float, sm: float) -> None:
         raise ValueError("no load")
 
 
+def _compressive_mean(sa: float, Se: float) -> float:
+    """n = Se / sigma_a; a purely static compressive stress does not cause fatigue."""
+    return Se / sa if sa > 0 else math.inf
+
+
 def goodman(sa: float, sm: float, Se: float, Sut: float) -> float:
     _check(sa, sm)
     if sm < 0:
-        return Se / sa
+        return _compressive_mean(sa, Se)
     return 1.0 / (sa / Se + sm / Sut)
 
 
 def soderberg(sa: float, sm: float, Se: float, Sy: float) -> float:
     _check(sa, sm)
     if sm < 0:
-        return Se / sa
+        return _compressive_mean(sa, Se)
     return 1.0 / (sa / Se + sm / Sy)
 
 
 def gerber(sa: float, sm: float, Se: float, Sut: float) -> float:
     _check(sa, sm)
     if sm <= 0:
-        return Se / sa
+        return _compressive_mean(sa, Se)
     if sa == 0:
         return Sut / sm
-    return 0.5 * (Sut / sm) ** 2 * (sa / Se) * (
-        -1.0 + math.sqrt(1.0 + (2.0 * sm * Se / (Sut * sa)) ** 2)
-    )
+    # The textbook form, 0.5 (Sut/sm)^2 (sa/Se) (-1 + sqrt(1 + z^2)), subtracts two nearly
+    # equal numbers when the mean stress is small and ends at n = 0. Multiplying by the
+    # conjugate gives the same expression without the subtraction.
+    z = 2.0 * sm * Se / (Sut * sa)
+    return 2.0 * (Se / sa) / (1.0 + math.sqrt(1.0 + z * z))
 
 
 def asme_elliptic(sa: float, sm: float, Se: float, Sy: float) -> float:
     _check(sa, sm)
     if sm < 0:
-        return Se / sa
+        return _compressive_mean(sa, Se)
     return 1.0 / math.sqrt((sa / Se) ** 2 + (sm / Sy) ** 2)
 
 
@@ -105,6 +112,6 @@ class SNCurve:
         if S_rev <= self.Se:
             return math.inf
         N = (S_rev / self.a) ** (1.0 / self.b)
-        if N < 1e3:
+        if N < 1e3 * (1.0 - 1e-9):       # rounding at exactly 10^3 cycles is not low-cycle
             raise ValueError("stress is in the low-cycle region (N < 10^3)")
-        return N
+        return max(N, 1e3)

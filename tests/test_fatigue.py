@@ -205,3 +205,24 @@ def test_worked_shaft_example_converges_to_the_design_factor():
     sa, sm = fl.von_mises_stresses(d=d, Ma=ex.Ma, Tm=ex.Tm, Kf=Kf, Kfs=Kfs)
     assert fl.goodman(sa, sm, Se, ex.Sut) == rel(ex.n_design, rel=1e-6)
     assert 1 < Kfs < ex.Kts and 1 < Kf < ex.Kt
+
+
+def test_gerber_does_not_lose_its_digits_at_small_mean_stress():
+    """n must approach Se / sigma_a as the mean stress vanishes (it used to drop to 0)."""
+    for sm in (1e-3, 1e-6, 1e-9, 0.0, -10.0):
+        assert fl.gerber(100, sm, 200, 600) == pytest.approx(2.0, rel=1e-6)
+    # and the point (n sa, n sm) lies on the parabola
+    n = fl.gerber(120, 90, 200, 600)
+    assert n * 120 / 200 + (n * 90 / 600) ** 2 == pytest.approx(1.0)
+
+
+def test_static_compression_is_safe_for_fatigue():
+    for crit in ("goodman", "gerber", "asme-elliptic", "soderberg"):
+        assert fl.safety_factor(0, -50, Se=200, Sut=600, Sy=400, criterion=crit) == math.inf
+
+
+def test_sn_curve_round_trips_at_both_ends():
+    for Sut in range(400, 1500, 37):
+        c = fl.SNCurve(Sut, 0.3 * Sut)
+        assert c.cycles(c.strength(1e3)) == pytest.approx(1e3)      # rounding used to raise here
+        assert c.cycles(c.strength(5e5)) == pytest.approx(5e5)

@@ -33,7 +33,7 @@ Units are MPa, mm and N·mm throughout. The worked example is in [`examples/shaf
 
 ## How it is checked
 
-30 tests run in CI on every push. They check the code against references it doesn't control, not against itself:
+33 tests run in CI on every push. They check the code against references it doesn't control, not against itself:
 
 | Check | Reference |
 |---|---|
@@ -49,7 +49,7 @@ Units are MPa, mm and N·mm throughout. The worked example is in [`examples/shaf
 
 ```bash
 pip install -r requirements.txt
-pytest -q                          # 30 tests
+pytest -q                          # 33 tests
 python examples/shaft_shoulder.py  # the worked example
 python docs/make_figures.py        # regenerate the figures
 ```
