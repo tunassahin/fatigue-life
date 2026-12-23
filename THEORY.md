@@ -1,17 +1,17 @@
 # The method in plain steps
 
-High-cycle fatigue design answers one question: **will a part survive millions of load cycles, and by what margin?**
+High-cycle fatigue design answers one question: will a part survive millions of load cycles, and by what margin?
 
 ## 1. How strong is the material under repeated load? (endurance limit)
 
 A polished, small test bar spun in bending survives forever below a stress called the endurance limit, Se′. For steels, Se′ ≈ 0.5 Sut, capped at 700 MPa.
 
-A real part is not a polished small bar, so Se′ is reduced by the **Marin factors**: Se = ka·kb·kc·kd·ke·Se′.
+A real part is not a polished small bar, so Se′ is reduced by the Marin factors: Se = ka·kb·kc·kd·ke·Se′.
 
-- **ka (surface):** a rough surface has small cracks to start from. Machined or hot-rolled surfaces are worse than ground ones.
-- **kb (size):** a bigger part has more volume and more chance of a flaw.
-- **kc (load type):** axial load stresses the whole section, not just the surface. Torsion is compared using von Mises stress.
-- **kd (temperature) and ke (reliability):** the 50 % reliability from test data is lowered to 90 %, 99 % and so on.
+- ka (surface): a rough surface has small cracks to start from. Machined or hot-rolled surfaces are worse than ground ones.
+- kb (size): a bigger part has more volume and more chance of a flaw.
+- kc (load type): axial load stresses the whole section, not just the surface. Torsion is compared using von Mises stress.
+- kd (temperature) and ke (reliability): the 50 % reliability from test data is lowered to 90 %, 99 % and so on.
 
 ## 2. How much does the notch hurt? (Kf)
 
@@ -40,6 +40,6 @@ In the example, the static check gives 16.6 mm and fatigue needs 25.9 mm. The di
 
 Between 10³ and 10⁶ cycles, the S-N curve is a straight line on log-log axes (Basquin). It goes from f·Sut at 10³ cycles to Se at 10⁶.
 
-Real load histories are irregular. **Rainflow counting** breaks a history into closed stress–strain loops (cycles), each with a range and a mean. **Miner's rule** then adds up the damage: D = Σ nᵢ/Nᵢ, and failure is predicted at D = 1. Each cycle is first converted to an equivalent fully reversed stress with Goodman. Cycles that stay below Se after that conversion cause no damage.
+Real load histories are irregular. Rainflow counting breaks a history into closed stress–strain loops (cycles), each with a range and a mean. Miner's rule then adds up the damage: D = Σ nᵢ/Nᵢ, and failure is predicted at D = 1. Each cycle is first converted to an equivalent fully reversed stress with Goodman. Cycles that stay below Se after that conversion cause no damage.
 
 In the figure, the design-level cycles do no damage at all. Only the rare overloads use up life. This is why one overload event can matter more than millions of normal cycles.

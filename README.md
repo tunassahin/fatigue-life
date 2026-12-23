@@ -1,10 +1,10 @@
-# fatigue-life — high-cycle fatigue checks for steel parts
+# fatigue-life
 
 ![tests](https://github.com/tunassahin/fatigue-life/actions/workflows/tests.yml/badge.svg)
 
-Most machine parts that break in service don't fail from one big load. They fail from millions of small ones. A static strength check can't see this. This repository works through the classic high-cycle fatigue method (Shigley's approach) as a small, tested Python library: from the endurance limit and stress concentration, through mean-stress criteria and shaft sizing, to rainflow counting and Miner's rule for variable loads.
+Most machine parts that break in service fail after millions of small loads, and a static strength check can't see that. This library follows Shigley's method for high-cycle fatigue of steel parts, from the endurance limit and the notch to shaft sizing, rainflow counting and Miner's rule. You can [size a shaft in the browser](https://tunasahin.com/projects/fatigue-life/).
 
-**Headline example:** a rotating shaft with a shoulder fillet carries 140 N·m of bending and 120 N·m of steady torque. A static yield check with a design factor of 1.5 says **16.6 mm** is enough. The fatigue check with the same factor needs **25.9 mm**, a 56 % larger shaft.
+An example: a rotating shaft with a shoulder fillet carries 140 N·m of bending and 120 N·m of steady torque. A static yield check with a design factor of 1.5 says 16.6 mm is enough. The fatigue check with the same factor needs 25.9 mm, a 56 % larger shaft.
 
 ![fatigue criteria and variable-amplitude damage](docs/fatigue.png)
 
@@ -33,7 +33,7 @@ Units are MPa, mm and N·mm throughout. The worked example is in [`examples/shaf
 
 ## How it is checked
 
-33 tests run in CI on every push. They check the code against references it doesn't control, not against itself:
+33 tests run in CI on every push. They compare the code with references from outside it:
 
 | Check | Reference |
 |---|---|
@@ -56,7 +56,7 @@ python docs/make_figures.py        # regenerate the figures
 
 ## Limits
 
-These are textbook correlations for **steels in high-cycle fatigue** (10³ to 10⁶ cycles and beyond). They are not a substitute for material test data or a design code.
+These are textbook correlations for steels in high-cycle fatigue (10³ to 10⁶ cycles and beyond). They are not a substitute for material test data or a design code.
 
 - K<sub>t</sub> is an input. Read it from Peterson-type charts or compute it with FEM.
 - Above about 1400 MPa the endurance limit is capped at 700 MPa. Aluminium and other non-ferrous alloys have no true endurance limit, so the S-N model here does not apply to them.
